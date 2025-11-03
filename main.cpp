@@ -36,7 +36,7 @@ public:
         m_dispatcher.connect(sigc::mem_fun(*this, &ClonerWindow::on_clone_finished));
     }
 
-    virtual ~ClonerWindow() {}
+    ~ClonerWindow() override = default;
 
 protected:
     // --- Signal Handlers ---
@@ -75,7 +75,7 @@ protected:
     }
 
     // 2. (Worker Thread) This runs in the background
-    void clone_in_worker_thread(std::string url, std::string clone_dir) {
+    void clone_in_worker_thread(const std::string &url, const std::string& clone_dir) {
         std::string result_message;
         bool was_successful = false;
 
